@@ -31,3 +31,11 @@ There is deliberately no unauthenticated write endpoint or organizer dashboard. 
 8. Add Google Business Profile integration only for eligible real venues with the owner's explicit consent.
 
 The existing sitemap uses https://anokesports.com from the original repository; confirm the production domain before deployment. No ranking is guaranteed.
+
+## Global SEO foundation
+
+Migration `003_global_graph.sql` adds global metadata and relationships; run after migrations 001 and 002. It does not seed global games or city records. Set `SITE_ORIGIN` to the verified HTTPS production origin. The Express application can serve `/en-IN/esports/:game/:country/:city/:intent` when the deployment routes these requests to it; static `_redirects` alone currently sends all such requests to the Vite SPA. Configure the hosting reverse proxy to forward these paths and `/api/*` to Express, while preserving existing static guide routes. Do not claim this is active until tested against the real host.
+
+A route requires a real city row with an ISO country code. It renders an indexable tournament page only when the city is editorially approved and at least one verified published active tournament exists. Other intents remain noindex because they have no supporting detail pages. Other locales return 404; the 16-locale taxonomy is research data, not translated pages or hreflang. No automatic bot or IP redirects exist. `canonicalUrl` preserves meaningful page pagination; filters and tracking parameters are excluded.
+
+No automated IndexNow, Indexing API dispatcher, dynamic sitemap shards, translated pages, full entity pages, event-driven cache invalidation or real-time publishing pipeline is implemented. The static sitemap remains limited to the previously existing guides. Google Indexing API cannot be used for ordinary SportsEvent pages. Do not automate IndexNow until site ownership verification, a queue, abuse controls and retry/deduplication are designed. No LCP/CLS outcome is guaranteed.
